@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Javascript Table</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Stone Stack Beach Scene SVG Background -->
+    <svg id="stoneSceneSVG" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <!-- Sunset Gradient -->
+        <linearGradient id="sunsetGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#1a3a52;stop-opacity:1" />
+          <stop offset="30%" style="stop-color:#2d5a7b;stop-opacity:1" />
+          <stop offset="60%" style="stop-color:#e89b3c;stop-opacity:1" />
+          <stop offset="85%" style="stop-color:#f4a460;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#f0e68c;stop-opacity:1" />
+        </linearGradient>
+
+        <!-- Sun Glow Gradient -->
+        <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" style="stop-color:#ffeb3b;stop-opacity:1" />
+          <stop offset="70%" style="stop-color:#ffc107;stop-opacity:0.8" />
+          <stop offset="100%" style="stop-color:#ff9800;stop-opacity:0" />
+        </radialGradient>
+
+        <!-- Stone Gradients -->
+        <radialGradient id="stoneGrad1" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" style="stop-color:#a8c5dd;stop-opacity:1" />
+          <stop offset="60%" style="stop-color:#7a9bbd;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#4a5f7f;stop-opacity:1" />
+        </radialGradient>
+
+        <radialGradient id="stoneGrad2" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" style="stop-color:#c4a080;stop-opacity:1" />
+          <stop offset="60%" style="stop-color:#8b7355;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#5a4a3a;stop-opacity:1" />
+        </radialGradient>
+
+        <radialGradient id="stoneGrad3" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" style="stop-color:#d9a574;stop-opacity:1" />
+          <stop offset="60%" style="stop-color:#b8855c;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#8b6f47;stop-opacity:1" />
+        </radialGradient>
+
+        <radialGradient id="stoneGrad4" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" style="stop-color:#aa8866;stop-opacity:1" />
+          <stop offset="60%" style="stop-color:#7a6a4a;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#4a3a2a;stop-opacity:1" />
+        </radialGradient>
+
+        <radialGradient id="stoneGrad5" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" style="stop-color:#c46644;stop-opacity:1" />
+          <stop offset="60%" style="stop-color:#a85432;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#7a3a22;stop-opacity:1" />
+        </radialGradient>
+
+        <!-- Drop Shadow Filter -->
+        <filter id="stoneShadow">
+          <feDropShadow dx="8" dy="8" stdDeviation="5" flood-opacity="0.4" />
+        </filter>
+
+        <!-- Pebble Shadow -->
+        <filter id="pebbleShadow">
+          <feDropShadow dx="2" dy="2" stdDeviation="2" flood-opacity="0.2" />
+        </filter>
+      </defs>
+
+      <!-- Background Sky and Water -->
+      <rect width="1200" height="800" fill="url(#sunsetGradient)" />
+
+      <!-- Distant Pebbles (smaller, lighter) -->
+      <ellipse cx="150" cy="550" rx="35" ry="18" fill="#8a9aaa" opacity="0.4" filter="url(#pebbleShadow)" />
+      <ellipse cx="280" cy="560" rx="40" ry="20" fill="#7a8aaa" opacity="0.35" filter="url(#pebbleShadow)" />
+      <ellipse cx="420" cy="570" rx="38" ry="19" fill="#9aaaaa" opacity="0.4" filter="url(#pebbleShadow)" />
+      <ellipse cx="900" cy="580" rx="42" ry="21" fill="#8a9aba" opacity="0.35" filter="url(#pebbleShadow)" />
+      <ellipse cx="1050" cy="560" rx="36" ry="18" fill="#7a8aaa" opacity="0.4" filter="url(#pebbleShadow)" />
+
+      <!-- Mid-ground Pebbles -->
+      <ellipse cx="80" cy="650" rx="55" ry="28" fill="#7a8aaa" opacity="0.5" filter="url(#pebbleShadow)" />
+      <ellipse cx="250" cy="680" rx="60" ry="30" fill="#8a9aba" opacity="0.45" filter="url(#pebbleShadow)" />
+      <ellipse cx="500" cy="700" rx="50" ry="25" fill="#7a8aaa" opacity="0.5" filter="url(#pebbleShadow)" />
+      <ellipse cx="950" cy="690" rx="65" ry="33" fill="#9abaaa" opacity="0.45" filter="url(#pebbleShadow)" />
+      <ellipse cx="1100" cy="670" rx="55" ry="28" fill="#8a9aba" opacity="0.5" filter="url(#pebbleShadow)" />
+
+      <!-- Foreground Pebbles (larger, darker) -->
+      <ellipse cx="100" cy="750" rx="70" ry="35" fill="#6a7aaa" opacity="0.6" filter="url(#pebbleShadow)" />
+      <ellipse cx="350" cy="760" rx="75" ry="38" fill="#7a8a9a" opacity="0.55" filter="url(#pebbleShadow)" />
+      <ellipse cx="650" cy="780" rx="80" ry="40" fill="#6a7a8a" opacity="0.6" filter="url(#pebbleShadow)" />
+      <ellipse cx="1000" cy="770" rx="70" ry="35" fill="#7a8a9a" opacity="0.55" filter="url(#pebbleShadow)" />
+
+      <!-- Sun -->
+      <circle id="sunCircle" cx="1000" cy="200" r="100" fill="url(#sunGrad)" />
+
+      <!-- Stacked Stones Group -->
+      <g class="stoneGroup" filter="url(#stoneShadow)">
+        <!-- Stone 5 (Top - Red tone) -->
+        <ellipse cx="600" cy="280" rx="80" ry="45" fill="url(#stoneGrad5)" />
+        <ellipse cx="600" cy="280" rx="75" ry="40" fill="url(#stoneGrad5)" opacity="0.8" />
+
+        <!-- Stone 4 (Blue-Gray) -->
+        <ellipse cx="610" cy="360" rx="110" ry="55" fill="url(#stoneGrad4)" />
+        <ellipse cx="610" cy="360" rx="105" ry="50" fill="url(#stoneGrad4)" opacity="0.85" />
+
+        <!-- Stone 3 (Tan) -->
+        <ellipse cx="595" cy="460" rx="135" ry="65" fill="url(#stoneGrad3)" />
+        <ellipse cx="595" cy="460" rx="130" ry="60" fill="url(#stoneGrad3)" opacity="0.85" />
+
+        <!-- Stone 2 (Tan-Brown) -->
+        <ellipse cx="620" cy="575" rx="155" ry="75" fill="url(#stoneGrad2)" />
+        <ellipse cx="620" cy="575" rx="150" ry="70" fill="url(#stoneGrad2)" opacity="0.85" />
+
+        <!-- Stone 1 (Blue-Gray Base) -->
+        <ellipse cx="600" cy="710" rx="180" ry="90" fill="url(#stoneGrad1)" />
+        <ellipse cx="600" cy="710" rx="175" ry="85" fill="url(#stoneGrad1)" opacity="0.85" />
+
+        <!-- Highlight reflections on stones -->
+        <ellipse cx="570" cy="250" rx="25" ry="15" fill="white" opacity="0.15" />
+        <ellipse cx="580" cy="330" rx="35" ry="20" fill="white" opacity="0.12" />
+        <ellipse cx="565" cy="430" rx="45" ry="25" fill="white" opacity="0.1" />
+        <ellipse cx="590" cy="545" rx="55" ry="30" fill="white" opacity="0.1" />
+        <ellipse cx="570" cy="680" rx="65" ry="35" fill="white" opacity="0.08" />
+      </g>
+    </svg>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+      <h1>Dynamic Table Generator</h1>
+      <div class="controls">
+      <label for="valOne">Rows:</label>
+      <input type="number" id="valOne" placeholder="Enter rows" />
+      <label for="valTwo">Columns:</label>
+      <input type="number" id="valTwo" placeholder="Enter columns" />
+      <div class="display">
+        <div>
+          <label for="selectOption">Operation:</label>
+          <select id="selectOption">
+            <option value="+">Addition</option>
+            <option value="-">Subtraction</option>
+            <option value="*">Multiplication</option>
+            <option value="/">Division</option>
+          </select>
+        </div>
+        <button onclick="loopAm()">Generate Table</button>
+      </div>
+    </div>
+    <div class="table-container">
+      <div id="show"></div>
+    </div>
+  </body>
+  <script src="./script.js"></script>
+</html>
